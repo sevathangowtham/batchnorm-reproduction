@@ -20,3 +20,18 @@ and reach similar accuracy.
 In Figure 1, the network with batch normalization trains faster and
 reaches higher test accuracy. Its sigmoid inputs are also more stable.
 These are the paper's results. Mine will be added after training.
+
+
+## Results (one seed)
+| Model | Test accuracy at step 50,000 |
+
+| Without BN | 96.77% |
+| With BN | 97.49% |
+
+![Comparison plot](results/figure1.png)
+
+- BN learned much faster: about 88% vs 27% at step 500.
+- The final accuracy gap was small (0.72 points).
+- Without BN, the sigmoid input distribution spread sharply early on.
+- With BN it was steadier, but its spread still grew during training.
+- Limits: one seed, one neuron tracked, first measurement at step 500.
