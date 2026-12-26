@@ -24,7 +24,6 @@ These are the paper's results. Mine will be added after training.
 
 ## Results (one seed)
 | Model | Test accuracy at step 50,000 |
-
 | Without BN | 96.77% |
 | With BN | 97.49% |
 
@@ -35,3 +34,14 @@ These are the paper's results. Mine will be added after training.
 - Without BN, the sigmoid input distribution spread sharply early on.
 - With BN it was steadier, but its spread still grew during training.
 - Limits: one seed, one neuron tracked, first measurement at step 500.
+
+## Extension: three seeds
+| Model | Test accuracy (mean ± std) | First step at 95% or above |
+|---|---|---|
+| Without BN | 96.91 ± 0.19% | 11,000 to 12,500 |
+| With BN | 97.53 ± 0.18% | 6,500 |
+
+BN scored higher than the baseline in all runs and reached 95% in fewer steps.
+Accuracy was checked every 500 steps. Training time was not measured.
+Seeds 1, 2 and 3 set both the initial weights and the batch order.
+The single-run results above used a different seed setting (42 and 0).
